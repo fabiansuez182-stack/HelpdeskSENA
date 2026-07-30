@@ -38,6 +38,13 @@ public class CambioEstado {
     @Column(nullable = false, updatable = false)
     private LocalDateTime cambiadoEn;
 
+    @PrePersist
+    protected void onCreate() {
+        if (this.cambiadoEn == null) {
+            this.cambiadoEn = LocalDateTime.now();
+        }
+    }
+
     @Column(columnDefinition = "TEXT")
     private String comentario;
 }

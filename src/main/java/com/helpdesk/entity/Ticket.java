@@ -44,6 +44,13 @@ public class Ticket {
     @JoinColumn(name = "creado_por_id", nullable = false)
     private Usuario creadoPor;
 
+    @PrePersist
+    protected void onCreate() {
+        if (this.creadoEn == null) {
+            this.creadoEn = LocalDateTime.now();
+        }
+    }
+
     @Transient
     public boolean isVencido() {
         return estado != EstadoTicket.RESUELTO

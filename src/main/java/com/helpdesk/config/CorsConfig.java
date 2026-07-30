@@ -8,6 +8,10 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * Configuración CORS permisiva para desarrollo.
+ * En producción, restringir allowedOriginPatterns a orígenes específicos.
+ */
 @Configuration
 public class CorsConfig {
 

@@ -23,6 +23,7 @@ public class RefreshToken {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id", nullable = false)
+    @org.hibernate.annotations.Index(name = "idx_refresh_token_usuario")
     private Usuario usuario;
 
     @Column(nullable = false)

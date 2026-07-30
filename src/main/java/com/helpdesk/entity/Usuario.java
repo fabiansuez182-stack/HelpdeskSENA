@@ -1,5 +1,6 @@
 package com.helpdesk.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.helpdesk.enums.Rol;
 import jakarta.persistence.*;
 import lombok.*;
@@ -23,7 +24,7 @@ public class Usuario {
     @Column(nullable = false)
     private String nombre;
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 100)
     private String email;
 
     @Column(nullable = false)
@@ -34,10 +35,12 @@ public class Usuario {
     private Rol rol;
 
     @OneToMany(mappedBy = "creadoPor", fetch = FetchType.LAZY)
+    @JsonIgnore
     @Builder.Default
     private List<Ticket> ticketsCreados = new ArrayList<>();
 
     @OneToMany(mappedBy = "usuario", fetch = FetchType.LAZY)
+    @JsonIgnore
     @Builder.Default
     private List<RefreshToken> refreshTokens = new ArrayList<>();
 }

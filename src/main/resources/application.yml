@@ -32,6 +32,6 @@ server:
 
 app:
   jwt:
-    secret: Y2xhdmUtc2VjcmV0YS1tdXktc2VndXJhLWRlbC10YWxsZXItaGVscGRlc2stMjAyNS1zZW5h
-    access-expiration: 900000
-    refresh-expiration: 604800000
+    secret: ${JWT_SECRET:Y2xhdmUtc2VjcmV0YS1tdXktc2VndXJhLWRlbC10YWxsZXItaGVscGRlc2stMjAyNS1zZW5h}
+    access-expiration: ${JWT_ACCESS_EXP:900000}
+    refresh-expiration: ${JWT_REFRESH_EXP:604800000}

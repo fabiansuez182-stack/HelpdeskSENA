@@ -29,5 +29,16 @@ public class DataInitializer implements CommandLineRunner {
             usuarioRepository.save(admin);
             log.info("Usuario ADMIN por defecto creado: admin@helpdesk.com / admin123");
         }
+
+        if (!usuarioRepository.existsByEmail("soporte@helpdesk.com")) {
+            Usuario soporte = Usuario.builder()
+                    .nombre("Soporte")
+                    .email("soporte@helpdesk.com")
+                    .password(passwordEncoder.encode("soporte123"))
+                    .rol(Rol.SOPORTE)
+                    .build();
+            usuarioRepository.save(soporte);
+            log.info("Usuario SOPORTE por defecto creado: soporte@helpdesk.com / soporte123");
+        }
     }
 }
